@@ -1,1 +1,1685 @@
-# requirements.stxt
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b16">
+<title>MultiTwist AI — Your AI Workspace</title>
+
+<style>
+:root {
+    --bg: #090a12;
+    --panel: #111320;
+    --panel2: #171a2b;
+    --border: rgba(255,255,255,.09);
+    --text: #f5f5ff;
+    --muted: #a1a5bc;
+    --purple: #9874ff;
+    --blue: #5b9dff;
+    --green: #57e6b1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(112,70,255,.16), transparent 36%),
+        radial-gradient(ellipse at 90% 100%, rgba(49,126,255,.12), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+button, textarea {
+    font: inherit;
+}
+    html {
+    scroll-behavior: smooth;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    border-right: 1px solid var(--border);
+    background: rgba(11,12,22,.96);
+    padding: 24px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+    min-height: 100vh;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 6px;
+}
+
+.logo {
+    height: 43px;
+    width: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #a47bff, #537eff);
+    box-shadow: 0 5px 25px rgba(123,91,255,.28);
+    font-size: 22px;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.new-chat {
+    width: 100%;
+    padding: 13px;
+    color: white;
+    border: 1px solid rgba(173,145,255,.3);
+    border-radius: 12px;
+    background: linear-gradient(110deg, rgba(145,102,255,.22), rgba(75,130,255,.12));
+    text-align: left;
+    transition: .2s;
+}
+
+.new-chat:hover {
+    background: rgba(145,102,255,.3);
+    transform: translateY(-1px);
+}
+
+.section-label {
+    color: #777d98;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin: 0 8px 12px;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 10px;
+    border: 0;
+    border-radius: 10px;
+    color: #b9bed3;
+    background: transparent;
+    text-align: left;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: var(--panel2);
+    color: white;
+}
+
+.nav-icon {
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.status-card {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(130,96,255,.11), rgba(62,110,255,.06));
+}
+
+.status-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.status-text {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* CHAT HISTORY */
+
+.history-section {
+    min-height: 100px;
+}
+
+.chat-history {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 42vh;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 9px;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.history-item.active {
+    background: var(--panel2);
+    border-color: rgba(152,116,255,.22);
+}
+
+.history-open {
+    min-width: 0;
+    flex: 1;
+    padding: 7px 5px;
+    color: #c8cce0;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-open:hover {
+    color: white;
+}
+
+.history-action {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #9298b2;
+    padding: 5px;
+    font-size: 13px;
+}
+
+.history-action:hover {
+    color: white;
+    background: rgba(255,255,255,.08);
+}
+
+.history-empty {
+    color: #777d98;
+    font-size: 11px;
+    padding: 4px 8px;
+    line-height: 1.5;
+}
+
+/* MAIN AREA */
+
+.main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    min-height: 76px;
+    padding: 12px 34px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(10,11,20,.55);
+    backdrop-filter: blur(12px);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.page-title {
+    font-weight: 750;
+    font-size: 15px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.model-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 13px;
+    color: #d9d9f0;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.model-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.mobile-menu-btn {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: white;
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 20px;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+    width: 100%;
+    max-width: 970px;
+    margin: 0 auto;
+    padding: 36px 32px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome {
+    margin: auto 0 32px;
+    padding-top: 25px;
+    text-align: center;
+}
+
+.welcome-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 21px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    border: 1px solid rgba(180,153,255,.25);
+    border-radius: 23px;
+    background: linear-gradient(145deg, rgba(152,116,255,.22), rgba(67,133,255,.15));
+    box-shadow: 0 0 55px rgba(122,89,255,.12);
+}
+
+.welcome h1 {
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    font-weight: 850;
+}
+
+.gradient-text {
+    background: linear-gradient(95deg, #b59aff, #76b6ff, #74ead1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.welcome p {
+    max-width: 460px;
+    margin: 14px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 620px;
+    width: 100%;
+    margin: 28px auto 0;
+}
+
+.quick-card {
+    text-align: left;
+    padding: 16px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: rgba(20,22,38,.7);
+    color: var(--text);
+    transition: .2s;
+}
+
+.quick-card:hover {
+    border-color: rgba(157,128,255,.6);
+    background: rgba(42,37,68,.7);
+    transform: translateY(-2px);
+}
+
+.quick-card .emoji {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.quick-card strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.quick-card small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* MESSAGES */
+
+.messages {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 25px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    animation: appear .25s ease-out;
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    flex: 0 0 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    font-size: 15px;
+}
+
+.message.assistant .avatar {
+    background: linear-gradient(135deg, #8763f7, #4d86ff);
+    border: 0;
+}
+
+.bubble {
+    min-width: 0;
+    max-width: 82%;
+    padding: 13px 16px;
+    border-radius: 4px 15px 15px 15px;
+    border: 1px solid var(--border);
+    background: rgba(22,24,40,.92);
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.message.user .bubble {
+    border-radius: 15px 4px 15px 15px;
+    border-color: rgba(142,116,255,.2);
+    background: linear-gradient(135deg, rgba(116,81,224,.24), rgba(57,102,206,.19));
+}
+
+.message.assistant .bubble {
+    white-space: normal;
+}
+
+.message-content p {
+    margin: 0 0 13px;
+}
+
+.message-content p:last-child {
+    margin-bottom: 0;
+}
+
+.message-content h1,
+.message-content h2,
+.message-content h3,
+.message-content h4 {
+    margin: 20px 0 10px;
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+.message-content h1 { font-size: 1.45em; }
+.message-content h2 { font-size: 1.28em; }
+.message-content h3 { font-size: 1.12em; }
+
+.message-content strong {
+    color: white;
+    font-weight: 800;
+}
+
+.message-content em {
+    color: #e1dcff;
+}
+
+.message-content ul,
+.message-content ol {
+    padding-left: 24px;
+    margin: 10px 0 14px;
+}
+
+.message-content li {
+    margin: 5px 0;
+}
+
+.message-content a {
+    color: #b6a3ff;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.message-content blockquote {
+    margin: 12px 0;
+    padding: 8px 13px;
+    border-left: 3px solid var(--purple);
+    color: #d3d5e8;
+    background: rgba(152,116,255,.07);
+}
+
+.message-content pre {
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #090b16;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.message-content code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .92em;
+    background: rgba(255,255,255,.07);
+    padding: 2px 5px;
+    border-radius: 5px;
+}
+
+.message-content pre code {
+    padding: 0;
+    background: transparent;
+}
+
+.message-content hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+}
+
+.message-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+.message-content th,
+.message-content td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.message-content th {
+    background: rgba(152,116,255,.12);
+}
+
+.bubble img {
+    max-width: 100%;
+    max-height: 260px;
+    display: block;
+    border-radius: 10px;
+    margin-top: 9px;
+}
+
+.typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 2px;
+}
+
+.typing span {
+    height: 6px;
+    width: 6px;
+    background: #b4a1ff;
+    border-radius: 50%;
+    animation: bounce 1s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+    30% { transform: translateY(-5px); opacity: 1; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* COMPOSER */
+
+.composer-wrap {
+    padding: 0 25px 23px;
+    width: 100%;
+    max-width: 970px;
+    margin: 0 auto;
+}
+
+.composer {
+    padding: 12px;
+    border: 1px solid rgba(157,133,255,.25);
+    background: rgba(19,21,36,.94);
+    border-radius: 19px;
+    box-shadow: 0 12px 45px rgba(0,0,0,.15);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.composer:focus-within {
+    border-color: rgba(157,133,255,.65);
+    box-shadow: 0 0 0 3px rgba(130,95,255,.07);
+}
+
+#messageInput {
+    width: 100%;
+    min-height: 48px;
+    max-height: 180px;
+    resize: none;
+    outline: none;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 7px 6px;
+}
+
+#messageInput::placeholder {
+    color: #777d98;
+}
+
+.composer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 7px;
+}
+
+.composer-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tool-btn {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    color: #c5c9dd;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.tool-btn:hover {
+    color: white;
+    background: rgba(255,255,255,.08);
+}
+
+.send-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 11px;
+    padding: 10px 15px;
+    color: white;
+    font-size: 12px;
+    font-weight: 750;
+    background: linear-gradient(110deg, #8e69fa, #548bff);
+    box-shadow: 0 4px 18px rgba(110,105,255,.2);
+}
+
+.send-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.file-info {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 4px 9px;
+    padding: 9px 10px;
+    background: rgba(132,102,255,.1);
+    border: 1px solid rgba(132,102,255,.2);
+    border-radius: 10px;
+    font-size: 11px;
+    color: #d7ccff;
+}
+
+.file-info.show {
+    display: flex;
+}
+
+.file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.remove-file {
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 17px;
+}
+
+.disclaimer {
+    color: #70758c;
+    text-align: center;
+    font-size: 10px;
+    padding-top: 11px;
+}
+
+.toast {
+    display: none;
+    color: #ffb4b4;
+    background: rgba(255,70,90,.08);
+    border: 1px solid rgba(255,90,100,.2);
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.toast.show {
+    display: block;
+}
+
+/* MOBILE SIDEBAR */
+
+.mobile-sidebar-backdrop {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(85vw, 320px);
+        min-height: 100vh;
+        overflow-y: auto;
+        z-index: 1001;
+        transform: translateX(-105%);
+        transition: transform .25s ease;
+        box-shadow: none;
+        background: #0b0c16;
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+        box-shadow: 10px 0 35px rgba(0,0,0,.4);
+    }
+
+    .mobile-menu-btn {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .mobile-sidebar-backdrop.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0,0,0,.65);
+    }
+
+    .history-section {
+        display: block;
+    }
+
+    .chat-history {
+        max-height: 42vh;
+    }
+
+    .topbar {
+        min-height: 65px;
+        padding: 10px 14px;
+        gap: 8px;
+    }
+
+    .page-title {
+        font-size: 14px;
+    }
+
+    .page-subtitle {
+        font-size: 10px;
+    }
+
+    .model-pill {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .chat-area {
+        padding: 22px 16px 14px;
+    }
+
+    .welcome {
+        margin-top: 30px;
+        margin-bottom: 24px;
+    }
+
+    .welcome h1 {
+        letter-spacing: -1px;
+    }
+
+    .quick-actions {
+        gap: 9px;
+    }
+
+    .quick-card {
+        padding: 13px;
+    }
+
+    .composer-wrap {
+        padding: 0 12px 15px;
+    }
+
+    .bubble {
+        max-width: 88%;
+    }
+}
+
+@media (max-width: 430px) {
+    .model-pill {
+        max-width: 125px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .composer-tools span {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-card {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop"></div>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="logo">✦</div>
+            <div>
+                <div class="brand-name">MultiTwist AI</div>
+                <div class="brand-sub">Your AI workspace</div>
+            </div>
+        </div>
+
+        <button class="new-chat" id="newChatBtn" type="button">
+            ＋ &nbsp; New conversation
+        </button>
+
+        <div class="history-section">
+            <div class="section-label">CHAT HISTORY</div>
+            <div id="chatHistory" class="chat-history" aria-live="polite"></div>
+        </div>
+
+        <div>
+            <div class="section-label">WORKSPACE</div>
+
+            <button class="nav-item active" id="chatNav" type="button">
+                <span class="nav-icon">◈</span> AI Assistant
+            </button>
+
+            <button class="nav-item" id="uploadNav" type="button">
+                <span class="nav-icon">▧</span> File & worksheet help
+            </button>
+
+            <button class="nav-item" id="ideasNav" type="button">
+                <span class="nav-icon">✧</span> Ideas & creativity
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="section-label">YOUR AI SPACE</div>
+            <div class="status-card">
+                <div class="status-title">✦ Made to explore</div>
+                <div class="status-text">
+                    Ask questions, explore ideas, and work through problems with MultiTwist AI.
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button
+                    type="button"
+                    id="mobileMenuBtn"
+                    class="mobile-menu-btn"
+                    aria-label="Open chat history"
+                    aria-expanded="false"
+                >☰</button>
+
+                <div>
+                    <div class="page-title">AI Assistant</div>
+                    <div class="page-subtitle">A little twist makes a big difference.</div>
+                </div>
+            </div>
+
+            <div class="model-pill">
+                <span class="model-dot"></span>
+                MultiTwist assistant
+            </div>
+
+        </header>
+
+        <section class="chat-area">
+
+            <div class="welcome" id="welcome">
+                <div class="welcome-icon">✦</div>
+
+                <h1>
+                    Hey there!<br>
+                    <span class="gradient-text">What are we exploring?</span>
+                </h1>
+
+                <p>
+                    Your space to ask questions, solve problems, understand worksheets,
+                    and turn random ideas into something awesome.
+                </p>
+
+                <div class="quick-actions">
+
+                    <button class="quick-card" data-prompt="Explain a difficult topic to me step by step, using simple examples.">
+                        <span class="emoji">🧠</span>
+                        <strong>Explain anything</strong>
+                        <small>Make difficult topics easier to understand.</small>
+                    </button>
+
+                    <button class="quick-card" data-prompt="Help me solve a worksheet step by step. Explain the reasoning behind each answer.">
+                        <span class="emoji">📚</span>
+                        <strong>Worksheet helper</strong>
+                        <small>Work through questions one at a time.</small>
+                    </button>
+
+                    <button class="quick-card" data-prompt="Give me five creative and useful project ideas, with a short explanation of each.">
+                        <span class="emoji">💡</span>
+                        <strong>Brainstorm ideas</strong>
+                        <small>Explore projects and creative possibilities.</small>
+                    </button>
+
+                    <button class="quick-card" data-prompt="Help me write, improve, and organize something. Ask me what I am working on if needed.">
+                        <span class="emoji">✍️</span>
+                        <strong>Writing studio</strong>
+                        <small>Organize your thoughts and polish your writing.</small>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+        <div class="composer-wrap">
+
+            <div class="toast" id="errorToast"></div>
+
+            <div class="composer">
+
+                <div class="file-info" id="fileInfo">
+                    <span>📎</span>
+                    <span class="file-name" id="fileName"></span>
+                    <button class="remove-file" id="removeFileBtn" type="button" aria-label="Remove file">×</button>
+                </div>
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Message MultiTwist AI..."
+                    rows="1"
+                    aria-label="Your message"
+                ></textarea>
+
+                <div class="composer-bottom">
+
+                    <div class="composer-tools">
+                        <button class="tool-btn" id="attachBtn" type="button">
+                            ＋ Attach file
+                        </button>
+
+                        <input
+                            id="fileInput"
+                            type="file"
+                            accept="image/*,.pdf,.doc,.docx,.txt"
+                            hidden
+                        >
+
+                        <span style="font-size:10px;color:#737993;">
+                            Enter to send · Shift+Enter for new line
+                        </span>
+                    </div>
+
+                    <button class="send-btn" id="sendBtn" type="button">
+                        Send <span>↗</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                MultiTwist AI can make mistakes. Double-check important information.
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script>
+const messageInput = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+const messages = document.getElementById("messages");
+const welcome = document.getElementById("welcome");
+const fileInput = document.getElementById("fileInput");
+const fileInfo = document.getElementById("fileInfo");
+const fileName = document.getElementById("fileName");
+const errorToast = document.getElementById("errorToast");
+
+const sidebar = document.getElementById("sidebar");
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileBackdrop = document.getElementById("mobileSidebarBackdrop");
+
+let selectedFile = null;
+let isSending = false;
+
+/*
+ * Always create a fresh conversation ID when the page loads.
+ * Older conversations remain saved in the Flask database and history list.
+ */
+// Keep a separate visitor ID for this browser profile. The Flask backend
+// must use this ID to filter chat history and authorize chat operations.
+let visitorId = localStorage.getItem("multitwist_visitor_id");
+
+if (!visitorId) {
+    visitorId = crypto.randomUUID();
+    localStorage.setItem("multitwist_visitor_id", visitorId);
+}
+
+let currentChatId = crypto.randomUUID();
+let chatList = [];
+
+localStorage.setItem("multitwist_current_chat", currentChatId);
+
+function visitorHeaders(extraHeaders = {}) {
+    return {
+        ...extraHeaders,
+        "X-Visitor-ID": visitorId
+    };
+}
+
+/* MOBILE MENU */
+
+function openMobileSidebar() {
+    sidebar.classList.add("mobile-open");
+    mobileBackdrop.classList.add("show");
+    mobileMenuBtn.setAttribute("aria-expanded", "true");
+}
+
+function closeMobileSidebar() {
+    sidebar.classList.remove("mobile-open");
+    mobileBackdrop.classList.remove("show");
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+}
+
+mobileMenuBtn.addEventListener("click", () => {
+    if (sidebar.classList.contains("mobile-open")) {
+        closeMobileSidebar();
+    } else {
+        openMobileSidebar();
+    }
+});
+
+mobileBackdrop.addEventListener("click", closeMobileSidebar);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeMobileSidebar();
+    }
+});
+
+/* CHAT HISTORY */
+
+async function refreshChatHistory() {
+    const container = document.getElementById("chatHistory");
+
+    try {
+        const response = await fetch("/api/chats", {
+            headers: visitorHeaders()
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not load chats");
+        }
+
+        chatList = data.chats || [];
+        container.innerHTML = "";
+
+        if (!chatList.length) {
+            container.innerHTML =
+                '<div class="history-empty">Your conversations will appear here.</div>';
+            return;
+        }
+
+        chatList.forEach(chat => {
+            const row = document.createElement("div");
+
+            row.className =
+                "history-item" +
+                (chat.id === currentChatId ? " active" : "");
+
+            const open = document.createElement("button");
+            open.className = "history-open";
+            open.type = "button";
+            open.textContent = chat.title || "New conversation";
+            open.title = chat.title || "New conversation";
+
+            open.addEventListener("click", async () => {
+                await openChat(chat.id);
+                closeMobileSidebar();
+            });
+
+            const rename = document.createElement("button");
+            rename.className = "history-action";
+            rename.type = "button";
+            rename.textContent = "✎";
+            rename.title = "Rename chat";
+            rename.setAttribute("aria-label", "Rename chat");
+
+            rename.addEventListener("click", async event => {
+                event.stopPropagation();
+                await renameChat(chat.id, chat.title);
+            });
+
+            const del = document.createElement("button");
+            del.className = "history-action";
+            del.type = "button";
+            del.textContent = "×";
+            del.title = "Delete chat";
+            del.setAttribute("aria-label", "Delete chat");
+
+            del.addEventListener("click", async event => {
+                event.stopPropagation();
+                await deleteChat(chat.id, chat.title);
+            });
+
+            row.append(open, rename, del);
+            container.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Chat history error:", error);
+
+        container.innerHTML =
+            '<div class="history-empty">History is temporarily unavailable.</div>';
+    }
+}
+
+async function openChat(chatId) {
+    if (isSending) return;
+
+    try {
+        const response = await fetch(
+            `/api/chats/${encodeURIComponent(chatId)}`,
+            { headers: visitorHeaders() }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not open chat");
+        }
+
+        currentChatId = chatId;
+        localStorage.setItem("multitwist_current_chat", currentChatId);
+
+        messages.innerHTML = "";
+
+        const chatMessages = data.messages || [];
+
+        chatMessages.forEach(item => {
+            addMessage(item.role, item.content);
+        });
+
+        welcome.style.display = chatMessages.length ? "none" : "";
+
+        clearError();
+        await refreshChatHistory();
+
+    } catch (error) {
+        showError(error.message || "Could not open this chat.");
+    }
+}
+
+async function renameChat(chatId, oldTitle) {
+    const title = prompt(
+        "Rename this conversation:",
+        oldTitle || ""
+    );
+
+    if (title === null) return;
+
+    try {
+        const response = await fetch(
+            `/api/chats/${encodeURIComponent(chatId)}`,
+            {
+                method: "PATCH",
+                headers: visitorHeaders({
+                    "Content-Type": "application/json"
+                }),
+                body: JSON.stringify({ title })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not rename chat");
+        }
+
+        await refreshChatHistory();
+
+    } catch (error) {
+        showError(error.message || "Could not rename this chat.");
+    }
+}
+
+async function deleteChat(chatId, title) {
+    const confirmed = confirm(
+        `Delete "${title || "this conversation"}"? This cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch(
+            `/api/chats/${encodeURIComponent(chatId)}`,
+            {
+                method: "DELETE",
+                headers: visitorHeaders()
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not delete chat");
+        }
+
+        if (chatId === currentChatId) {
+            startNewChat(false);
+        }
+
+        await refreshChatHistory();
+
+    } catch (error) {
+        showError(error.message || "Could not delete this chat.");
+    }
+}
+
+/* NEW CHAT */
+
+function startNewChat(refresh = true) {
+    if (isSending) return;
+
+    currentChatId = crypto.randomUUID();
+
+    localStorage.setItem("multitwist_current_chat", currentChatId);
+
+    messages.innerHTML = "";
+    welcome.style.display = "";
+    messageInput.value = "";
+    messageInput.style.height = "48px";
+
+    setSelectedFile(null);
+    clearError();
+    closeMobileSidebar();
+
+    if (refresh) {
+        refreshChatHistory();
+    }
+
+    messageInput.focus();
+}
+
+document.getElementById("newChatBtn").addEventListener("click", () => {
+    startNewChat();
+});
+
+/* ERRORS */
+
+function showError(message) {
+    errorToast.textContent = message;
+    errorToast.classList.add("show");
+}
+
+function clearError() {
+    errorToast.textContent = "";
+    errorToast.classList.remove("show");
+}
+
+/* FILE ATTACHMENTS */
+
+function setSelectedFile(file) {
+    selectedFile = file || null;
+
+    if (selectedFile) {
+        fileName.textContent = selectedFile.name;
+        fileInfo.classList.add("show");
+    } else {
+        fileName.textContent = "";
+        fileInfo.classList.remove("show");
+        fileInput.value = "";
+    }
+}
+
+document.getElementById("attachBtn").addEventListener("click", () => {
+    fileInput.click();
+});
+
+fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+
+    if (!file) return;
+
+    const allowedExtensions =
+        /\.(png|jpe?g|gif|webp|pdf|doc|docx|txt)$/i;
+
+    if (!allowedExtensions.test(file.name)) {
+        showError(
+            "That file type isn't supported. Try an image, PDF, DOC, DOCX, or TXT file."
+        );
+
+        setSelectedFile(null);
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        showError(
+            "This file is larger than 10 MB. Please choose a smaller file."
+        );
+
+        setSelectedFile(null);
+        return;
+    }
+
+    clearError();
+    setSelectedFile(file);
+});
+
+document.getElementById("removeFileBtn").addEventListener("click", () => {
+    setSelectedFile(null);
+});
+
+/* MESSAGES */
+
+function scrollToBottom() {
+window.scrollTo({
+top: document.documentElement.scrollHeight,
+behavior: "smooth"
+});
+}
+
+
+function addMessage(role, text, imageUrl = null) {
+    const row = document.createElement("div");
+    row.className = `message ${role}`;
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = role === "user" ? "👤" : "✦";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    if (role === "assistant" && window.marked && window.DOMPurify) {
+        bubble.classList.add("message-content");
+
+        const renderedMarkdown = marked.parse(text, {
+            breaks: true,
+            gfm: true
+        });
+
+        bubble.innerHTML = DOMPurify.sanitize(renderedMarkdown, {
+            USE_PROFILES: { html: true }
+        });
+
+        bubble.querySelectorAll("a[href]").forEach(link => {
+            const url = new URL(link.href, window.location.href);
+
+            if (url.protocol === "http:" || url.protocol === "https:") {
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            } else {
+                link.removeAttribute("href");
+            }
+        });
+
+    } else {
+        bubble.textContent = text;
+    }
+
+    if (imageUrl) {
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = "Attached image preview";
+        bubble.appendChild(img);
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    messages.appendChild(row);
+
+    scrollToBottom();
+
+    return row;
+}
+
+function addTypingIndicator() {
+    const row = document.createElement("div");
+    row.className = "message assistant";
+    row.id = "typingIndicator";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "✦";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    const typing = document.createElement("div");
+    typing.className = "typing";
+
+    for (let i = 0; i < 3; i++) {
+        typing.appendChild(document.createElement("span"));
+    }
+
+    bubble.appendChild(typing);
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    messages.appendChild(row);
+
+    scrollToBottom();
+}
+
+function removeTypingIndicator() {
+    const indicator = document.getElementById("typingIndicator");
+
+    if (indicator) {
+        indicator.remove();
+    }
+}
+
+/* SEND MESSAGE */
+
+async function sendMessage() {
+    if (isSending) return;
+
+    const message = messageInput.value.trim();
+
+    if (!message && !selectedFile) {
+        messageInput.focus();
+        return;
+    }
+
+    clearError();
+    welcome.style.display = "none";
+
+    const fileToSend = selectedFile;
+
+    const imagePreviewUrl =
+        fileToSend && fileToSend.type.startsWith("image/")
+            ? URL.createObjectURL(fileToSend)
+            : null;
+
+    let displayText = message;
+
+    if (fileToSend) {
+        displayText =
+            (message ? message + "\n\n" : "") +
+            "📎 " + fileToSend.name;
+    }
+
+    addMessage(
+        "user",
+        displayText || "Please help me with this file.",
+        imagePreviewUrl
+    );
+
+    messageInput.value = "";
+    messageInput.style.height = "48px";
+
+    isSending = true;
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = 'Thinking <span>✦</span>';
+
+    addTypingIndicator();
+
+    const formData = new FormData();
+
+    // These field names must match your Flask backend.
+    formData.append("message", message);
+    formData.append("session_id", currentChatId);
+
+    if (fileToSend) {
+        formData.append("image", fileToSend);
+    }
+
+    setSelectedFile(null);
+
+    try {
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: visitorHeaders(),
+            body: formData
+        });
+
+        let data;
+
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error(
+                "The server returned an unexpected response. Check your Flask logs."
+            );
+        }
+
+        removeTypingIndicator();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error ||
+                data.reply ||
+                `Server error (${response.status}).`
+            );
+        }
+
+        if (data.error) {
+            throw new Error(data.error);
+        }
+
+        const reply = data.reply || data.response || data.message;
+
+        if (typeof reply !== "string" || !reply.trim()) {
+            throw new Error(
+                "The server returned no answer. Check your backend's JSON response."
+            );
+        }
+
+        addMessage("assistant", reply);
+
+        if (data.session_id) {
+            currentChatId = data.session_id;
+
+            localStorage.setItem(
+                "multitwist_current_chat",
+                currentChatId
+            );
+        }
+
+        await refreshChatHistory();
+
+    } catch (error) {
+        removeTypingIndicator();
+
+        console.error("MultiTwist request error:", error);
+
+        addMessage(
+            "assistant",
+            "I couldn't complete that request. " +
+            (error.message || "Please try again.")
+        );
+
+    } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = 'Send <span>↗</span>';
+
+        messageInput.focus();
+    }
+}
+
+sendBtn.addEventListener("click", sendMessage);
+
+messageInput.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+});
+
+messageInput.addEventListener("input", () => {
+    messageInput.style.height = "48px";
+
+    messageInput.style.height =
+        Math.min(messageInput.scrollHeight, 180) + "px";
+});
+
+/* FOUR WELCOME CARDS */
+
+document.querySelectorAll(".quick-card").forEach(button => {
+    button.addEventListener("click", () => {
+        messageInput.value = button.dataset.prompt || "";
+        messageInput.focus();
+
+        messageInput.dispatchEvent(new Event("input"));
+    });
+});
+
+/* SIDEBAR NAVIGATION */
+
+document.getElementById("uploadNav").addEventListener("click", () => {
+    closeMobileSidebar();
+    fileInput.click();
+});
+
+document.getElementById("ideasNav").addEventListener("click", () => {
+    closeMobileSidebar();
+
+    messageInput.value =
+        "Help me brainstorm some creative project ideas.";
+
+    messageInput.focus();
+});
+
+document.getElementById("chatNav").addEventListener("click", () => {
+    closeMobileSidebar();
+    messageInput.focus();
+});
+
+/*
+ * IMPORTANT:
+ * Do not reopen the previous conversation automatically on page load.
+ * The welcome screen appears every time the page is reopened.
+ * Previously saved conversations remain accessible from CHAT HISTORY.
+ */
+refreshChatHistory();
+</script>
+
+</body>
+</html>
